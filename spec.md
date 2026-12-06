@@ -1,4 +1,4 @@
-# Spec: Battery Info (complete project, V1 to V3)
+# Spec: Battery Info (complete project, V0.1 to V0.5)
 
 A Linux program that shows laptop battery and hardware information and can
 set a charge limit. It has a terminal part and a Tkinter window.
@@ -87,7 +87,7 @@ Command: `python3 gui.py`. A `ttk.Notebook` with two tabs: "Battery" and
 
 ### Charge limit control
 - A label "Current limit: N %" with the real value read from the file
-- A switch (ON/OFF) and a stepped slider from 60 to 95, every 5
+- A switch (ON/OFF) and a stepped slider from 60 to 90, every 5
   (constants STEP_MIN, STEP_MAX, STEP), tick labels under the slider and a
   label with the chosen value
 - Switch ON: apply the slider value. Switch OFF: apply 100 (full charge)
