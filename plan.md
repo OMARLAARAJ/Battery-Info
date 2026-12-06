@@ -1,4 +1,4 @@
-# Plan: Battery Info (complete project, V1 to V3, then packaging)
+# Plan: Battery Info (complete project, V0.1 to V0.5, then packaging)
 
 ## Overview
 A Linux program that shows everything about the laptop battery and the
@@ -78,7 +78,7 @@ the password, at the moment the user asks for it.
 - Optional: clean the Graphics row (remove slot address and "(rev ..)")
 - Commit everything; README.md; push to GitHub
 
-## V4: make it an installable application
+## V1: make it an installable application
 
 Goal: `pip`-style install with one command, a launcher in the application
 menu, and a clean uninstall.
@@ -146,7 +146,7 @@ menu, and a clean uninstall.
   likely to block pkexec and the write to /sys (to be checked before
   trying)
 
-### Acceptance criteria for V4
+### Acceptance criteria for V1
 - On a clean user session: install with one command, `battery-info` opens
 - The launcher appears in the application menu and opens the window
 - Charge limit still works after installation (pkexec dialog, read-back)
