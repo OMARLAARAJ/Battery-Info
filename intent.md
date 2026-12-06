@@ -1,49 +1,57 @@
 # Intent: Battery Info (Linux)
 
 ## Problem
-There is no single command on Linux that shows all laptop battery
-information clearly. I have to read separate files by hand.
+There is no single tool on Linux that shows all laptop battery
+information clearly and lets me protect the battery. I have to read
+separate files by hand.
 
 ## Users
 Me first, then any Linux laptop user.
 
 ## Goal
-A Python program that shows everything about the laptop battery,
-built in three versions.
+A Python program that shows everything about the laptop battery and the
+hardware, and helps preserve the battery, built in small versions.
 
-### V1 (current)
-Battery information in the terminal, read-only, one field per row
-(table format):
-- Capacity and status (Charging / Discharging)
-- Battery health (%)
-- Charge cycle count
-- Voltage and power draw
-- Manufacturer and model
-- Estimated time remaining
+## Versions
 
-### V2
-- Simple UI
-- Charts for easier reading (charge level, power draw)
-- Button to stop charging at a chosen level (e.g. 70%), so the laptop
-  runs from the charger and the battery is preserved
-  - My laptop supports it: `charge_control_end_threshold` exists
-  - Writing to it requires root
+### V0.1 (done)
+Battery information in the terminal, read-only, as a table.
 
-### V3
-- Separate tab for hardware info: RAM, CPU, motherboard, GPU
+### V0.2 (done)
+Read and set the charge limit from the terminal (`charge_limit.py`).
+- Classes: RootRunner (only place that calls pkexec) and ChargeLimit
+- The program never runs as root; root is requested only when the user
+  asks to set a limit
 
-## Non-goals (V1)
-- Graphical interface and charts
+### V0.3 (done)
+Tkinter UI (`gui.py`): live battery information. The password dialog runs
+in a worker thread, so the window never freezes.
+Two live charts (charge level, power draw) drawn with Tkinter Canvas, last
+5 minutes, newest sample always at the right edge. Shown next to the
+battery information in the same window.
+Charge limit control: a stepped slider and an ON/OFF switch. ON applies the
+slider value, OFF returns to full charge (100%).
+
+### V0.5 (current)
+Hardware information in a separate tab: CPU, RAM, motherboard, GPU.
+- The window uses ttk.Notebook with two tabs: "Battery" and "Hardware"
+- No root needed; no serial numbers shown
+- See spec-v3.md
+
+## Non-goals (for now)
 - Windows and macOS support
 - Notifications and alerts
-- Any write to /sys
+- Tray icon, autostart
+- Saving history to disk
+- Keeping the charge limit after a reboot (to be tested)
+- Temperatures, CPU usage, disk and network info
 
 ## Constraints
-- Python, Linux only
-- V1 reads only from /sys/class/power_supply/
-- Must work with BAT0 and BAT1
+- Python, Linux only, Tkinter for the UI
+- Battery data comes from /sys/class/power_supply/ (BAT0, then BAT1)
+- Never run the whole program as root
+- Only the charge limit write needs root
 
-## Success criteria (V1)
-- Runs with one command and shows all the information
-- Does not crash on a missing file or a missing battery
-- Works on my laptop
+## Success criteria
+- V1 to V2d: all acceptance criteria passed (done)
+- V3: see spec-v3.md
