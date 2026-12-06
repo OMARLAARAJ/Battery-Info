@@ -53,5 +53,5 @@ Hardware information in a separate tab: CPU, RAM, motherboard, GPU.
 - Only the charge limit write needs root
 
 ## Success criteria
-- V1 to V2d: all acceptance criteria passed (done)
-- V3: see spec-v3.md
+- V0.1 to V0.3: all acceptance criteria passed (done)
+- V0.5: see spec.md
