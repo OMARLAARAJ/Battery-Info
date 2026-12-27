@@ -10,7 +10,7 @@ class SnapTest(unittest.TestCase):
         self.assertEqual(snap(83, STEP_MIN, STEP_MAX, STEP), 85)
 
     def test_clamps_to_range(self):
-        self.assertEqual(snap(59), 60)
+        self.assertEqual(snap(69), 70)
         self.assertEqual(snap(99), 95)
         self.assertEqual(snap(0), STEP_MIN)
         self.assertEqual(snap(100), STEP_MAX)
