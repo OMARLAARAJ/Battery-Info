@@ -5,3 +5,4 @@ __pycache__/
 *.deb
 packaging/*/usr/lib/
 packaging/*/DEBIAN/md5sums
+packaging/*/DEBIAN/md5sums
