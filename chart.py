@@ -4,9 +4,16 @@ MARGIN = 30
 LEFT = 52
 RIGHT = 16
 MAX_POINTS = 150
-LINE_COLOR = "#0094fe"
-GRID_COLOR = "#013F5C"
-TEXT_COLOR = "#FFFFFF"
+BACKGROUND = "#161c24"
+BORDER_COLOR = "#2c3847"
+LINE_COLOR = "#4da3ff"
+GRID_COLOR = "#263241"
+TEXT_COLOR = "#e6edf3"
+MUTED_COLOR = "#8b98a8"
+FONT_FAMILY = "DejaVu Sans"
+TITLE_FONT = (FONT_FAMILY, 10, "bold")
+LABEL_FONT = (FONT_FAMILY, 8)
+MESSAGE_FONT = (FONT_FAMILY, 10)
 
 
 def value_to_pixel(value, y_min, y_max, height, margin):
@@ -41,8 +48,10 @@ class LineChart(tk.Canvas):
             parent,
             width=width,
             height=height,
-            background="Black",
-            highlightthickness=0,
+            background=BACKGROUND,
+            highlightthickness=1,
+            highlightbackground=BORDER_COLOR,
+            highlightcolor=BORDER_COLOR,
         )
         self.chart_width = width
         self.chart_height = height
@@ -59,7 +68,12 @@ class LineChart(tk.Canvas):
 
         heading = f"{title} ({unit})" if unit else title
         self.create_text(
-            center_x, 14, text=heading, fill=TEXT_COLOR, anchor="center"
+            center_x,
+            14,
+            text=heading,
+            fill=TEXT_COLOR,
+            anchor="center",
+            font=TITLE_FONT,
         )
 
         if values is None:
@@ -67,8 +81,9 @@ class LineChart(tk.Canvas):
                 center_x,
                 (top + bottom) / 2,
                 text="No data",
-                fill=TEXT_COLOR,
+                fill=MUTED_COLOR,
                 anchor="center",
+                font=MESSAGE_FONT,
             )
             return
 
@@ -77,8 +92,9 @@ class LineChart(tk.Canvas):
                 center_x,
                 (top + bottom) / 2,
                 text="Collecting data...",
-                fill=TEXT_COLOR,
+                fill=MUTED_COLOR,
                 anchor="center",
+                font=MESSAGE_FONT,
             )
             return
 
@@ -88,16 +104,21 @@ class LineChart(tk.Canvas):
             y = value_to_pixel(value, y_min, y_max, self.chart_height, MARGIN)
             self.create_line(left, y, right, y, fill=GRID_COLOR)
             self.create_text(
-                left - 6, y, text=_format_axis(value), fill=TEXT_COLOR, anchor="e"
+                left - 6,
+                y,
+                text=_format_axis(value),
+                fill=MUTED_COLOR,
+                anchor="e",
+                font=LABEL_FONT,
             )
 
         self.create_text(
             left, self.chart_height - 14, text="5 min ago",
-            fill=TEXT_COLOR, anchor="w",
+            fill=MUTED_COLOR, anchor="w", font=LABEL_FONT,
         )
         self.create_text(
             right, self.chart_height - 14, text="now",
-            fill=TEXT_COLOR, anchor="e",
+            fill=MUTED_COLOR, anchor="e", font=LABEL_FONT,
         )
 
         values = values[-self.max_points:]

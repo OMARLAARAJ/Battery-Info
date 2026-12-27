@@ -1,0 +1,12 @@
+Package: battery-info
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3, python3-tk, pciutils, pkexec | policykit-1
+Maintainer: Battery Info Maintainer <maintainer@example.com>
+Description: Battery status, charts and charge limit viewer
+ Shows battery information, live charge and power draw charts, hardware
+ details, and lets you set a battery charge limit using pkexec.
+ .
+ Pure Python/Tkinter application for Linux laptops.

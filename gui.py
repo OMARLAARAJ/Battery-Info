@@ -22,6 +22,124 @@ STEP = 5
 DEFAULT_STEP = 80
 FULL_LIMIT = 100
 
+BG = "#0f1419"
+SURFACE = "#161c24"
+SURFACE_ALT = "#1e2732"
+BORDER = "#2c3847"
+TEXT = "#e6edf3"
+MUTED = "#8b98a8"
+ACCENT = "#4da3ff"
+ACCENT_HOVER = "#6fb6ff"
+FONT_FAMILY = "DejaVu Sans"
+FONT_BODY = (FONT_FAMILY, 10)
+FONT_BOLD = (FONT_FAMILY, 10, "bold")
+FONT_TITLE = (FONT_FAMILY, 11, "bold")
+FONT_SMALL = (FONT_FAMILY, 10)
+
+
+def apply_theme(root):
+    """Apply the dark clam-based ttk theme and palette."""
+    root.configure(background=BG)
+    style = ttk.Style(root)
+    style.theme_use("clam")
+
+    style.configure(
+        ".",
+        background=BG,
+        foreground=TEXT,
+        font=FONT_BODY,
+        bordercolor=BORDER,
+        lightcolor=BORDER,
+        darkcolor=BORDER,
+        troughcolor=SURFACE_ALT,
+        focuscolor=SURFACE_ALT,
+        selectbackground=ACCENT,
+        selectforeground=BG,
+    )
+    style.configure("TFrame", background=BG)
+    style.configure("TLabel", background=BG, foreground=TEXT)
+    style.configure("Muted.TLabel", background=BG, foreground=MUTED)
+    style.configure("Value.TLabel", background=BG, foreground=TEXT, font=FONT_BOLD)
+    style.configure("Accent.TLabel", background=BG, foreground=ACCENT, font=FONT_BOLD)
+    style.configure("Title.TLabel", background=BG, foreground=TEXT, font=FONT_TITLE)
+    style.configure("Status.TLabel", background=BG, foreground=MUTED)
+    style.configure("Ticks.TLabel", background=BG, foreground=MUTED, font=FONT_SMALL)
+
+    style.configure(
+        "TLabelframe",
+        background=BG,
+        bordercolor=BORDER,
+        lightcolor=BORDER,
+        darkcolor=BORDER,
+        relief="solid",
+        borderwidth=1,
+    )
+    style.configure(
+        "TLabelframe.Label",
+        background=BG,
+        foreground=ACCENT,
+        font=FONT_BOLD,
+    )
+
+    style.configure(
+        "TNotebook",
+        background=BG,
+        borderwidth=0,
+        tabmargins=(0, 0, 0, 0),
+    )
+    style.configure(
+        "TNotebook.Tab",
+        background=SURFACE_ALT,
+        foreground=MUTED,
+        padding=(16, 8),
+        font=FONT_BOLD,
+        bordercolor=BORDER,
+        lightcolor=SURFACE_ALT,
+        darkcolor=SURFACE_ALT,
+    )
+    style.map(
+        "TNotebook.Tab",
+        background=[("selected", SURFACE), ("active", SURFACE_ALT)],
+        foreground=[("selected", TEXT), ("active", TEXT)],
+        lightcolor=[("selected", ACCENT)],
+    )
+
+    style.configure(
+        "TCheckbutton",
+        background=BG,
+        foreground=TEXT,
+        font=FONT_BODY,
+        focuscolor=BG,
+        indicatorbackground=SURFACE_ALT,
+        indicatorforeground=ACCENT,
+        bordercolor=BORDER,
+        lightcolor=BORDER,
+        darkcolor=BORDER,
+        padding=(0, 4),
+    )
+    style.map(
+        "TCheckbutton",
+        background=[("active", BG)],
+        foreground=[("disabled", MUTED), ("active", TEXT)],
+        indicatorbackground=[("selected", SURFACE_ALT), ("disabled", BG)],
+    )
+
+    style.configure(
+        "Horizontal.TScale",
+        background=BG,
+        troughcolor=SURFACE_ALT,
+        bordercolor=BORDER,
+        lightcolor=ACCENT,
+        darkcolor=ACCENT,
+        sliderlength=18,
+    )
+    style.map(
+        "Horizontal.TScale",
+        background=[("active", ACCENT_HOVER), ("disabled", BORDER)],
+        lightcolor=[("active", ACCENT_HOVER), ("disabled", BORDER)],
+        darkcolor=[("active", ACCENT_HOVER), ("disabled", BORDER)],
+    )
+
 
 def snap(value, low=STEP_MIN, high=STEP_MAX, step=STEP):
     """Return the nearest allowed step, clamped to the given range."""
@@ -56,6 +174,7 @@ class BatteryApp:
         self.root = tk.Tk()
         self.root.title("Battery Info")
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
+        apply_theme(self.root)
         self.current_limit_var = tk.StringVar()
         self.status_var = tk.StringVar()
 
@@ -66,9 +185,9 @@ class BatteryApp:
     def _build_widgets(self):
         """Create the Battery and Hardware tabs."""
         notebook = ttk.Notebook(self.root)
-        notebook.pack(fill="both", expand=True)
+        notebook.pack(fill="both", expand=True, padx=10, pady=10)
 
-        battery_tab = ttk.Frame(notebook, padding=8)
+        battery_tab = ttk.Frame(notebook, padding=14)
         notebook.add(battery_tab, text="Battery")
 
         self.hardware_tab = HardwareTab(notebook, self.hardware)
@@ -80,35 +199,41 @@ class BatteryApp:
         battery_panel = ttk.Frame(container)
         battery_panel.pack(side="left", fill="both", expand=True)
         charts_panel = ttk.Frame(container)
-        charts_panel.pack(side="right", fill="y", padx=(12, 0))
+        charts_panel.pack(side="right", fill="y", padx=(18, 0))
 
         info_frame = ttk.LabelFrame(
-            battery_panel, text="Battery information", padding=8
+            battery_panel, text="Battery information", padding=14
         )
         info_frame.pack(fill="both", expand=True)
 
         if self.battery_path is None:
-            ttk.Label(info_frame, text="No battery found.").grid(
-                row=0, column=0, sticky="w"
-            )
+            ttk.Label(
+                info_frame, text="No battery found.", style="Muted.TLabel"
+            ).grid(row=0, column=0, sticky="w")
         else:
             info = collect_info(self.battery_path)
             for row, (field, value) in enumerate(info.items()):
-                ttk.Label(info_frame, text=field).grid(
-                    row=row, column=0, sticky="w", padx=(0, 16), pady=1
+                ttk.Label(
+                    info_frame, text=field, style="Muted.TLabel"
+                ).grid(
+                    row=row,
+                    column=0,
+                    sticky="w",
+                    padx=(0, 20),
+                    pady=3,
                 )
                 var = tk.StringVar(value=value)
                 self.info_vars[field] = var
-                ttk.Label(info_frame, textvariable=var).grid(
-                    row=row, column=1, sticky="w", pady=1
-                )
+                ttk.Label(
+                    info_frame, textvariable=var, style="Value.TLabel"
+                ).grid(row=row, column=1, sticky="w", pady=3)
 
-        limit_frame = ttk.LabelFrame(battery_panel, text="Charge limit", padding=8)
-        limit_frame.pack(fill="x", pady=(12, 0))
+        limit_frame = ttk.LabelFrame(battery_panel, text="Charge limit", padding=14)
+        limit_frame.pack(fill="x", pady=(14, 0))
         self._build_limit_section(limit_frame)
 
         self.charge_chart = LineChart(charts_panel, CHART_WIDTH, CHART_HEIGHT)
-        self.charge_chart.pack(pady=(0, 8))
+        self.charge_chart.pack(pady=(0, 12))
         self.power_chart = LineChart(charts_panel, CHART_WIDTH, CHART_HEIGHT)
         self.power_chart.pack()
         self._redraw_charts()
@@ -118,16 +243,16 @@ class BatteryApp:
         current = self.charge_limit.read() if self.charge_limit is not None else None
         if current is None:
             self.current_limit_var.set(UNSUPPORTED)
-            ttk.Label(parent, textvariable=self.current_limit_var).grid(
-                row=0, column=0, sticky="w"
-            )
+            ttk.Label(
+                parent, textvariable=self.current_limit_var, style="Muted.TLabel"
+            ).grid(row=0, column=0, sticky="w")
             return
 
         self.limit_supported = True
         self.current_limit_var.set(f"Current limit: {current} %")
-        ttk.Label(parent, textvariable=self.current_limit_var).grid(
-            row=0, column=0, columnspan=2, sticky="w"
-        )
+        ttk.Label(
+            parent, textvariable=self.current_limit_var, style="Accent.TLabel"
+        ).grid(row=0, column=0, columnspan=2, sticky="w")
 
         self.limit_on_var = tk.BooleanVar(value=False)
         self.limit_switch = ttk.Checkbutton(
@@ -136,12 +261,12 @@ class BatteryApp:
             variable=self.limit_on_var,
             command=self._on_switch,
         )
-        self.limit_switch.grid(row=1, column=0, sticky="w", pady=(8, 0))
+        self.limit_switch.grid(row=1, column=0, sticky="w", pady=(12, 0))
 
         self.limit_value_var = tk.StringVar()
-        ttk.Label(parent, textvariable=self.limit_value_var).grid(
-            row=1, column=1, sticky="e", pady=(8, 0)
-        )
+        ttk.Label(
+            parent, textvariable=self.limit_value_var, style="Accent.TLabel"
+        ).grid(row=1, column=1, sticky="e", pady=(12, 0))
 
         self.limit_scale = ttk.Scale(
             parent,
@@ -149,18 +274,20 @@ class BatteryApp:
             to=STEP_MAX,
             command=self._on_slider_move,
         )
-        self.limit_scale.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(4, 0))
+        self.limit_scale.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(8, 0))
         self.limit_scale.bind("<ButtonRelease-1>", self._on_slider_release)
 
         ticks = ttk.Frame(parent)
-        ticks.grid(row=3, column=0, columnspan=2, sticky="ew")
+        ticks.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(2, 0))
         for index, value in enumerate(range(STEP_MIN, STEP_MAX + 1, STEP)):
             ticks.columnconfigure(index, weight=1)
-            ttk.Label(ticks, text=str(value)).grid(row=0, column=index, sticky="ew")
+            ttk.Label(
+                ticks, text=str(value), style="Ticks.TLabel"
+            ).grid(row=0, column=index, sticky="ew")
 
-        ttk.Label(parent, textvariable=self.status_var).grid(
-            row=4, column=0, columnspan=2, sticky="w", pady=(8, 0)
-        )
+        ttk.Label(
+            parent, textvariable=self.status_var, style="Status.TLabel"
+        ).grid(row=4, column=0, columnspan=2, sticky="w", pady=(10, 0))
         parent.columnconfigure(0, weight=1)
 
         self._sync_controls()

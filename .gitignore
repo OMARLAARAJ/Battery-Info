@@ -1,1 +1,7 @@
 __pycache__/
+
+__pycache__/
+.pytest_cache/
+*.deb
+packaging/*/usr/lib/
+packaging/*/DEBIAN/md5sums
